@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Креатив Ferroli и Андромеда</title>
+<meta name="claude:search" content="Отчёт о вертикальном рекламном ролике для плоского электрического бойлера Ferroli Titano Twin: видео в рамке телефона, раскадровка из пяти сцен от ледяной воды к тёплой ванне. Ниже простое объяснение алгоритма отбора рекламы Meta Andromeda, какие сигналы он считает с ролика, прогноз аудитории показа и список новых концептов для охвата. Похоже на креативный бриф с медиапрогнозом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a creative brief with a media forecast, for the person running the ads
+   IDEA a production storyboard sheet whose strip runs from ice-cold to hot, like the ad itself
+   PICTURE the ad playing in a phone frame beside its five-frame storyboard over a cold-to-warm temperature bar
+   COLOUR white enamel ground (the boiler), warm ink, Ferroli orange for what matters, ice blue for the cold
+   TYPE Unbounded 800 (the ad's own headline face) + Manrope
+   LAYOUT laptop: title band, then phone left and storyboard right; 720px: phone over storyboard; phone: title, video, storyboard scroller */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130d09);--ink:light-dark(#1f1510,#f6eee7);--mute:light-dark(#6d5f56,#b9a89b);--line:light-dark(#ece3dc,#33261d);--tint:light-dark(#fff3e8,#1e140d);--or:light-dark(#f26a0f,#ff8a2e);--ice:light-dark(#2d8fd0,#7cc6ef);--card:light-dark(#faf6f2,#1b130e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.tint{background:var(--tint)}
+h1,h2{font-family:Unbounded,Manrope,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4.2vw,48px);max-width:21ch}
+h2{font-size:clamp(22px,2.6vw,32px);margin-bottom:14px;max-width:28ch}
+h3{font:800 18px/1.3 Manrope,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(17px,1.6vw,20px);margin-top:16px;max-width:60ch}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+a{color:var(--ink);text-decoration-color:var(--or);text-underline-offset:3px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-weight:700;font-size:15px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:30px}
+.phone{width:clamp(250px,26vw,330px);padding:10px;border-radius:44px;background:#0d0907;box-shadow:0 0 0 1px #3a2c22,0 24px 60px -20px rgba(60,25,0,.45)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;border-radius:34px;background:#000;object-fit:cover}
+.cap{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px 24px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.facts b{display:block;font:800 clamp(22px,2.4vw,30px)/1.1 Unbounded,sans-serif;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.shot img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#222}
+.shot .t{font-weight:800;font-size:14px;margin-top:8px;white-space:nowrap}
+.shot .t em{font-style:normal;color:var(--mute);font-weight:700}
+.shot p{font-size:14px;line-height:1.4;margin:2px 0 0}
+.temp{height:10px;border-radius:99px;margin:16px 0 6px;background:linear-gradient(90deg,var(--ice) 0%,var(--ice) 14%,var(--or) 46%,var(--or) 100%)}
+.tl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:700}
+.verdict{margin-top:22px;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.verdict b{color:var(--or)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.funnel{display:grid;gap:14px;margin-top:6px}
+.fr .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.fr .lab b{white-space:nowrap}
+.bar{height:34px;border-radius:8px;background:var(--or)}
+.fr:first-child .bar{background:color-mix(in srgb,var(--or) 35%,var(--bg))}
+.fr:nth-child(2) .bar{background:color-mix(in srgb,var(--or) 70%,var(--bg))}
+.fr:last-child .bar{width:2.5%;min-width:10px}
+.key{display:grid;gap:14px}
+.key div{padding-left:16px;border-left:3px solid var(--or)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:800 13px/1.3 Manrope,sans-serif;color:var(--mute);text-align:left;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:800;width:34%}
+.aud{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 6.5em;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:16px;margin:0}
+.row .why{font-size:14px;color:var(--mute);line-height:1.4}
+.meter{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--or)}
+.meter.lo i{background:var(--ice)}
+.lvl{font-weight:800;font-size:14px;white-space:nowrap;text-align:right}
+.side{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.side ul{margin:0;padding-left:18px}
+.side li{margin-bottom:8px}
+.files code{font-size:14px;overflow-wrap:anywhere;background:var(--card);padding:2px 6px;border-radius:6px}
+.src{columns:2 280px;column-gap:32px;padding-left:18px;font-size:15px}
+.src li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}.shot{flex:0 0 44vw;scroll-snap-align:start}.row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.row .meter{grid-column:1/-1;grid-row:2}.row .lvl{grid-row:1;grid-column:2;align-self:start}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:800;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Ролик для Ferroli Titano Twin и кому его покажет Андромеда</h1>
+  <p class="lead">17 секунд для Reels: ледяная вода, бойлер, тёплая ванна, дали свет, цена. По содержанию ролика Андромеда, скорее всего, отдаст его <b>мамам 27–45 лет в городских квартирах</b> и почти не покажет мужчинам и владельцам частных домов.</p>
+  <nav class="nav scroll"><a href="#andromeda">Как работает Андромеда</a><a href="#signals">Что она прочитает</a><a href="#audience">Кому покажут</a><a href="#next">Что добавить</a><a href="#files">Файлы и источники</a></nav>
+
+  <div class="hero">
+   <div>
+    <div class="phone"><video id="ad" src="ad.mp4" poster="poster.jpg" controls playsinline muted loop preload="metadata"></video></div>
+    <div class="cap">Звук выключен, включите его в плеере</div>
+   </div>
+   <div>
+    <div class="facts">
+     <div><b>17 с</b><span>длительность</span></div>
+     <div><b>9:16</b><span>1080×1920, Reels и Stories</span></div>
+     <div><b>5 сцен</b><span>боль, решение, эмоция, функция, оффер</span></div>
+     <div><b>7 звуков</b><span>и музыка, всё сгенерировано</span></div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="temp" aria-hidden="true"></div>
+    <div class="tl"><span>холодно</span><span>тепло</span></div>
+    <div class="verdict"><b>Главное:</b> в ролике все герои женщины и есть маленький ребёнок, а тексты про отключения ГВП и света. Это сразу задаёт, кого алгоритм будет искать. Чтобы охватить мужчин и частные дома, нужны другие ролики, а не правки этого.</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band tint" id="andromeda">
+ <div class="wrap cols">
+  <div>
+   <h2>Андромеда сначала отбирает, потом идёт аукцион</h2>
+   <p>Пока человек листает ленту, Андромеда за доли секунды выбирает для него несколько тысяч подходящих объявлений из всех, что крутятся в Meta. Потом из них ранжирование и аукцион выбирают одно, которое он увидит.</p>
+   <div class="funnel" id="funnel"></div>
+   <p class="small muted" style="margin-top:10px">Шкала логарифмическая, иначе второй и третий шаг не видно.</p>
+  </div>
+  <div class="key">
+   <div><h3>Креатив работает как таргетинг</h3><p>Алгоритм смотрит сам ролик: кто в кадре, какая ситуация, текст, музыка. Затем ищет людей, похожих на тех, кто реагировал на похожие ролики.</p></div>
+   <div><h3>Похожие ролики склеиваются в один</h3><p>Десять версий с разными заголовками для Андромеды почти один креатив. Новых людей приносят разные по смыслу ролики: другой герой, ситуация, формат.</p></div>
+   <div><h3>Узкие интересы почти не нужны</h3><p>Лучше широкая аудитория по Украине и 4–6 разных роликов. Алгоритм сам разведёт их по разным людям.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="signals">
+ <div class="wrap">
+  <h2>Что Андромеда прочитает в этом ролике</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>В кадре и в тексте</th><th>Какой сигнал получит алгоритм</th></tr></thead>
+   <tbody id="sig"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band tint" id="audience">
+ <div class="wrap cols">
+  <div>
+   <h2>Кому покажут: прогноз по сегментам</h2>
+   <div class="aud" id="aud"></div>
+   <p class="small muted" style="margin-top:12px">Это оценка по содержанию ролика, а не статистика Meta. Через 3–5 дней проверьте разбивку по полу, возрасту и площадкам в Ads Manager.</p>
+  </div>
+  <div class="side">
+   <h3>Площадки</h3>
+   <ul>
+    <li><b>Reels в Instagram и Facebook</b>: основной показ, ролик сделан под них.</li>
+    <li><b>Stories</b>: подходят без переделки.</li>
+    <li><b>Лента</b>: меньше, там кадр обрежется до 4:5, проверьте, что текст не уходит за край.</li>
+   </ul>
+   <h3 style="margin-top:18px">Когда сработает лучше</h3>
+   <p class="small">Сейчас, в сезон отключений света, и летом, когда идут плановые отключения горячей воды.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="next">
+ <div class="wrap">
+  <h2>Что добавить, чтобы охватить остальных</h2>
+  <p>Каждый ролик ниже должен быть отдельной идеей, иначе Андромеда склеит его с этим.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Новый ролик</th><th>Кого откроет</th><th>Первые 2 секунды</th></tr></thead>
+   <tbody id="ideas"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band tint files" id="files">
+ <div class="wrap cols">
+  <div>
+   <h2>Файлы и как сделано</h2>
+   <p>Готовое видео: <code>/Users/karpushin/ferroli-reels-creative/out/ferroli-titano-twin-reels.mp4</code></p>
+   <p>Проект Remotion: <code>/Users/karpushin/ferroli-reels-creative/</code>. Тексты и тайминги в <code>src/FerroliAd.tsx</code>, пересборка командой <code>npm run render</code>.</p>
+   <p>Люди и сцены сгенерированы в Higgsfield, бойлер сверен с фото с сайта. Крупный план продукта взят с настоящих фото лендинга. Музыка и звуки тоже из Higgsfield, без риска блокировки за авторские права. Ушло около 260 кредитов.</p>
+   <p class="small muted">Цены, объёмы, доставка и гарантия взяты с лендинга ferroli-twin.com.ua на 11 декабря 2026.</p>
+  </div>
+  <div>
+   <h3>Источники по Андромеде</h3>
+   <p class="small muted">Как устроен отбор, описано в блоге инженеров Meta. Подробности о склейке похожих креативов в основном из маркетинговых блогов, официально Meta их полностью не описывала.</p>
+   <ul class="src">
+    <li><a href="https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/">Meta Engineering: Андромеда, 2024</a></li>
+    <li><a href="https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/">Meta Engineering: новое поколение, 2026</a></li>
+    <li><a href="https://ppc.land/meta-says-andromeda-lifted-facebook-conversions-2-4-since-2025/">PPC Land: +2,4% конверсий</a></li>
+    <li><a href="https://battlebridge.com/blog/meta-andromeda-and-creative-diversity-why-ten-similar-ads-count-as-one/">Battlebridge: почему 10 похожих объявлений считаются за одно</a></li>
+    <li><a href="https://www.apogee.ad/en/blog/meta-andromeda/">Apogee: что Андромеда меняет в креативах</a></li>
+    <li><a href="https://soku.ai/blog/meta-andromeda">Soku: разнообразие креативов</a></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shots=[
+ ['f1.jpg','0–3 с','Боль','Ледяная вода в душе, шок. «Знову вимкнули гарячу воду?»'],
+ ['f2.jpg','3–6 с','Решение','Настоящий Titano Twin с сайта: 24,8 см, 30–100 л, 40–80 °C'],
+ ['f3.jpg','6–10 с','Эмоция','Мама с ребёнком после ванны, градусник 14 → 60 °C'],
+ ['f4.jpg','10–13 с','Функция','Дали свет, бойлер греет дальше, управление с телефона'],
+ ['f5.jpg','13–17 с','Оффер','от 10 192 грн, доставка, гарантия 2 года, кнопка']
+];
+document.getElementById('board').innerHTML=shots.map(([src,t,name,txt])=>`<figure class="shot" style="margin:0"><img src="${esc(src)}" alt="${esc(name)}: ${esc(txt)}" loading="lazy"><div class="t">${esc(name)} <em>${esc(t)}</em></div><p>${esc(txt)}</p></figure>`).join('');
+
+const fun=[
+ ['Все объявления в Meta','десятки миллионов',100],
+ ['Отбор Андромеды для одного человека','несколько тысяч',47],
+ ['Ранжирование и аукцион','1 показ',0]
+];
+document.getElementById('funnel').innerHTML=fun.map(([l,v,w])=>`<div class="fr"><div class="lab"><span>${esc(l)}</span><b>${esc(v)}</b></div><div class="bar" style="${w?`width:${w}%`:''}"></div></div>`).join('');
+
+const sig=[
+ ['Женщина в халате, ледяная вода, шок','Бытовая боль, отключение горячей воды'],
+ ['«Планові відключення ГВП», «Дали світло»','Украина, жизнь по графикам отключений'],
+ ['Мама и маленький ребёнок в ванной','Семья с детьми, забота о ребёнке'],
+ ['Во всех сценах с людьми только женщины','Ролик для женской аудитории'],
+ ['Кухня, телефон, приложение EGEA Smart','Современная квартира, «умный дом»'],
+ ['Цена в гривнах, доставка, кнопка подбора','Человек готов купить'],
+ ['Вертикаль, быстрые склейки, музыка','Формат для Reels и Stories']
+];
+document.getElementById('sig').innerHTML=sig.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+
+const aud=[
+ ['Женщины 27–45, мамы маленьких детей','Квартиры в Киеве, Львове, Днепре, Харькове, Одессе; смотрят про графики отключений, быт, детей',90,'высокая'],
+ ['Молодые пары и семьи с ремонтом','Интерес к сантехнике, интерьеру, технике для дома',60,'средняя'],
+ ['Покупатели «независимости от сетей»','Уже брали павербанки, генераторы, зарядные станции',55,'средняя'],
+ ['Мужчины 35–55, владельцы жилья','Часто решают сами, но в ролике нет ни одного мужчины',25,'низкая'],
+ ['Частные дома с двухконтурным котлом','Важный сценарий лендинга, в ролике его нет',20,'низкая'],
+ ['Бизнес (кафе, салоны) и люди 55+','Ничего в ролике к ним не обращается',10,'очень низкая']
+];
+document.getElementById('aud').innerHTML=aud.map(([h,why,w,l])=>`<div class="row"><div><h3>${esc(h)}</h3><div class="why">${esc(why)}</div></div><div class="meter${w<40?' lo':''}" role="img" aria-label="${esc(l)}"><i style="width:${w}%"></i></div><div class="lvl">${esc(l)}</div></div>`).join('');
+
+const ideas=[
+ ['Мужчина и мастер вешают бойлер в узкую нишу','Мужчины 30–55, ремонт, маленькие ванные','Рулетка у ниши: «24,8 см. Влізе?»'],
+ ['Частный дом с двухконтурным котлом','Владельцы домов, пригород','Два крана открыты, вода в душе скачет'],
+ ['Живой обзор продавца из шоурума Bogemia','Те, кто сравнивает и сомневается','Продавец кладёт руку на бойлер: «Показую наживо»'],
+ ['Статичный баннер: 4 объёма и цены','Готовые купить, ретаргетинг','Четыре бойлера в ряд с ценами'],
+ ['Бойлер для кафе, салона, кабинета','Малый бизнес','Мастер в салоне моет голову клиенту холодной водой']
+];
+document.getElementById('ideas').innerHTML=ideas.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
+
+for(const t of document.querySelectorAll('table.stack')){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}
+
+const v=document.getElementById('ad');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=true;v.play().catch(()=>{})}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* Additions for the static build. Everything else comes from the original site.css. */
+
+/* category cards navigate on click (div with JS, as in the original) */
+[data-js="category-card"] { cursor: pointer; }
+
+/* keep the Vimeo iframe from catching clicks meant for the mute button */
+.hero-height iframe { pointer-events: none; }
+
+/* Swiper navigation buttons are hidden by Swiper when disabled; the site never shows that state */
+.swiper-button-lock { display: none !important; }
